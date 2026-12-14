@@ -50,6 +50,8 @@ After the archive is built, the push runs in steps:
 - Files under the folder that the export no longer holds are deleted, except host files a buyer keeps there: the
   `.github/` folder, `CNAME`, `.nojekyll`, `README.md`, `README`, `LICENSE`, `.gitignore`, `.gitattributes`,
   `_redirects`, `_headers` and the hosts' own configuration files. The export overwrites one only when it holds it.
+- An export in which pages failed deletes nothing (1.9.2): a page that failed is missing from the export, not gone from
+  the site, and stays on the branch as the last export left it. Before 1.9.2 such a push deleted those pages.
 - `_redirects` is shared. The export's rules are a block from the line `# Brickstatic redirects (do not edit
   this block; the lines above it are yours)` to the end of the file; the buyer's lines above it stay on every push, a
   `_redirects` without that line keeps all its lines with the block added after them, and when the export has no
