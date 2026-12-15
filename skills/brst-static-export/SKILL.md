@@ -46,7 +46,9 @@ GitHub and the address of the static site; **3. Export**, the run, its progress 
    **The link safety net:** after the listed pages, links on them to this site that no job covers (no query string,
    not left out, not a file) are fetched too, at most 500 in two passes, and listed as found by link only.
    A page or file larger than the host accepts in one request goes up in parts. A page WordPress answers with a redirect
-   (an archive an SEO plugin switched off, a moved page) is skipped, not failed.
+   (an archive an SEO plugin switched off, a moved page) is skipped, not failed. An export that renders no page of its
+   own publishes nothing to GitHub, a server or Cloudflare (1.9.2) and says why: a site behind a login wall, a
+   coming-soon plugin or a host's staging lock redirects every page, since the export sees the site as a visitor does.
 4. **Rewriting.** Links to this site become relative, so the export works from any folder; `404.html` keeps
    root-relative links; sitemaps, `robots.txt`, `canonical`, `hreflang` links and `og:url` use the destination base
    URL.

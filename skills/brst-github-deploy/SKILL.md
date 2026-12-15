@@ -51,8 +51,10 @@ After the archive is built, the push runs in steps:
   `.github/` folder, `CNAME`, `.nojekyll`, `README.md`, `README`, `LICENSE`, `.gitignore`, `.gitattributes`,
   `_redirects`, `_headers` and the hosts' own configuration files. The export overwrites one only when it holds it.
 - An export in which pages failed deletes nothing (1.9.2): a page that failed is missing from the export, not gone from
-  the site, and stays on the branch as the last export left it. Before 1.9.2 such a push deleted those pages. A page
-  update whose page failed sends nothing and says so ("The page failed in this export, so nothing was sent to GitHub.").
+  the site, and stays on the branch as the last export left it. Before 1.9.2 such a push deleted those pages. An export
+  that rendered no page of its own pushes nothing and says why: "WordPress redirected every page, so nothing was
+  published." (a login wall or a coming-soon plugin), or, for a page update, "The page failed in this export, so nothing
+  was published."
 - `_redirects` is shared. The export's rules are a block from the line `# Brickstatic redirects (do not edit
   this block; the lines above it are yours)` to the end of the file; the buyer's lines above it stay on every push, a
   `_redirects` without that line keeps all its lines with the block added after them, and when the export has no
