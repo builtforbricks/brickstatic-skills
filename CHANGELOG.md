@@ -4,7 +4,7 @@ Each release of this pack names the Brickstatic version it was checked against (
 `skills/brst-update/references/index.json`). Skills and plugin are released together; a pack never describes a
 plugin that has not shipped.
 
-## 0.10.2, 2026-12-14
+## 0.10.2, 2026-12-15
 
 Verified up to Brickstatic 1.9.2. It goes out with Brickstatic 1.9.2. `brst-github-deploy`: an export in which pages
 failed deletes nothing from the branch; before 1.9.2 the push deleted those pages. A page update whose page failed says so.
