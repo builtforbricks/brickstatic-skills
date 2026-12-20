@@ -31,10 +31,14 @@ GitHub and the address of the static site; **3. Export**, the run, its progress 
    - the pagination pages of every paginated loop in Bricks data; a loop in a template is expanded once per post the
      template applies to; a loop inside a component or global element is reported, not expanded;
    - for load more and infinite scroll past 100 items, the extra pages under `/<page>/brst/<loop>/<n>/`;
+   - since 1.10.0, with Bricks Events, each date of an event with more than one (from 31 days ago on, at most 500 per
+     event), rendered from its `?be_occurrence=<id>` address and stored at `/<event>/<date>/` (`2027-01-16`, with the
+     time when the event has two dates that day); the preflight's `bricks_events_dates` row counts them;
    - on a multilingual site, every translation at its own language address (Polylang and plugins like it), or every
      page once per language under the language's folder (TranslatePress); the preflight's `languages` row lists them.
    Left out: search results, login, `wp-admin`, the REST API, WooCommerce cart, checkout and account with every
-   address under them, author archives of authors without a user, drafts, and the owner's **Leave out** patterns.
+   address under them, author archives of authors without a user, Bricks' template tag and bundle archives (since
+   1.10.0; they listed templates and their page 2 failed every export), drafts, and the owner's **Leave out** patterns.
    `wp brickstatic discover` prints the job list.
 3. **Pages** are fetched in export mode: anonymously (no admin bar, no edit links; since 1.2.6 the browser's post
    password, comment and shop cookies are dropped too, so a protected post stays locked in loops), each fetch carrying
@@ -51,11 +55,17 @@ GitHub and the address of the static site; **3. Export**, the run, its progress 
    coming-soon plugin or a host's staging lock redirects every page, since the export sees the site as a visitor does.
 4. **Rewriting.** Links to this site become relative, so the export works from any folder; `404.html` keeps
    root-relative links; sitemaps, `robots.txt`, `canonical`, `hreflang` links and `og:url` use the destination base
-   URL.
+   URL. Kept absolute on WordPress: `admin-ajax.php`, `wp-comments-post.php`, a form action on the REST API or a `.php`
+   file, and since 1.10.0 every REST address anywhere in a page (at the WordPress address for forms when one is set), an
+   address whose query only WordPress answers (`rest_route`, Bricks Events' `be_feed`, `be_ics`, `be_registration`; filter
+   `brickstatic/export/live_query_args`) and any `webcal:` address. A link to a Bricks Events date points at its date page
+   and keeps its `?be_occurrence=<id>` (the popup script reads it); a small script on the event's pages sends an old
+   `?be_occurrence` address to its date page.
 5. **Assets**: the files the pages use (images, `srcset`, CSS `url()` and `@import`, icon fonts, Bricks' CSS files),
    copied from disk or fetched (since 1.2.6 a file in a folder closed to visitors by an `.htaccess` deny or a
-   `web.config` is fetched through the web server, which answers it as it answers a visitor), and the owner's **Extra
-   files** (copied from disk only). Then, before the check:
+   `web.config` is fetched through the web server, which answers it as it answers a visitor), since 1.10.0 the files a
+   plugin's or theme's script names in quotes relative to itself (`.js`, `.mjs`, `.css`, `.json` in the same plugin or
+   theme folder, when they exist; a module chunk, a worker), and the owner's **Extra files** (copied from disk only). Then, before the check:
    redirects (`_redirects` and redirect pages), sitemaps taken down to the pages the export has, and the search index,
    in steps of a few seconds where it can be long.
 6. **Google Fonts** are copied into the export by default, linked ones and ones a stylesheet imports, so the static
@@ -68,7 +78,12 @@ GitHub and the address of the static site; **3. Export**, the run, its progress 
    were in the run's `run.json` under `verify`. On 1.6.1 and before, a `missing file` whose name is script code
    (`url, document.baseURI`, `window.location.href`) is a false finding: the check read a page's inline script
    (`new URL(...)`) as CSS; the export is whole, and 1.6.2 reads `url()` outside scripts only.
-   A form's action on the REST API or a `.php` file stays absolute on purpose (1.6.1) and is not counted as left over.
+   A form's action on the REST API or a `.php` file stays absolute on purpose (1.6.1) and is not counted as left over;
+   since 1.10.0 neither is any REST address, an address only WordPress answers or a `webcal:` address. Since 1.10.0 a
+   page also fails the check when such an address was made relative (`../wp-json/...`, `../?be_ics=...`, also inside a
+   script or a data attribute: `missing file: <ref> (used by <page>); only WordPress answers this address`), and a
+   plugin's or theme's script whose file loaded by name is missing (`...; the script loads it by name`). It does not run
+   scripts: an address a script builds is not checked.
 8. **The archive**, `site.zip`, is built in a fixed order with its sha256 recorded. For the GitHub target the push
    follows (`brst-github-deploy`), for Your server the upload (`brst-server-deploy`), for Cloudflare the publish
    (`brst-cloudflare-deploy`).
@@ -83,13 +98,13 @@ Only while a page renders for the export; Bricks' theme files and settings are n
 | Several loops on a page | the paginated loop moves to its page; every other loop stays on page 1 |
 | AJAX pagination | plain links to pre-rendered pages |
 | Load more, infinite scroll | up to 100 items pre-rendered and revealed in batches by a small script; past that a "See all" link to separately exported pages |
-| AJAX popups | rendered into the page, so they open without a request |
+| AJAX popups | rendered into the page, so they open without a request; since 1.10.0 not Bricks Events' event popups, which stay AJAX popups and load the date clicked from WordPress |
 | Query filters | since 1.5.0, checkbox, radio, select and search filters on a page's post loop stay and run in the browser (see Query filters below); the others are not rendered and the loop exports as the kept filters allow, or unfiltered with plain pagination |
 | Live search | not rendered; the loop exports unfiltered with plain pagination |
 | Search element (Bricks', or one named with `brickstatic/search/elements`) | kept, with the static search script (site search on); left out when site search is off |
 | Comments | the whole comments area removed; existing comments are not exported |
 | Relative dates | rendered once at export time, then they stand still |
-| WordPress runtime | `ajaxUrl`, REST URL and nonces blanked (kept only where a form sends to this WordPress site); REST discovery, oEmbed, feed links, emoji script and generator removed |
+| WordPress runtime | `ajaxUrl`, REST URL and nonces blanked (kept where a form sends to this WordPress site, and since 1.10.0 all four on a page with Bricks Events' event popup, whose expired nonce Bricks replaces through `bricks_regenerate_query_nonce`); REST discovery, oEmbed, feed links, emoji script and generator removed |
 | Forms | as each form's Brickstatic group says (`brst-forms-routes`) |
 | WooCommerce | a catalogue: products, the shop and categories keep prices and descriptions; add-to-cart buttons and forms, quantity fields, the mini cart, the sort menu and the scripts that call the cart are removed; menu items to cart, checkout and account are left out |
 

@@ -4,6 +4,14 @@ Each release of this pack names the Brickstatic version it was checked against (
 `skills/brst-update/references/index.json`). Skills and plugin are released together; a pack never describes a
 plugin that has not shipped.
 
+## 0.11.0, 2026-12-20
+
+Verified up to Brickstatic 1.10.0. It goes out with Brickstatic 1.10.0. `brst-static-export`: a page per Bricks Events
+date, every REST address and the addresses only WordPress answers kept on WordPress, the files a script loads by name,
+what the check now reports, Bricks Events' popups left as AJAX popups. `brst-preflight-findings`: the rows for Bricks
+Events' features and for Bricks Form actions that sign in or act on an account; `third_party_calls` and `popups_ajax`
+as they read now. `brst-forms-routes`: what each Bricks Form action does from a static page.
+
 ## 0.10.2, 2026-12-15
 
 Verified up to Brickstatic 1.9.2. It goes out with Brickstatic 1.9.2. `brst-github-deploy`: an export in which pages

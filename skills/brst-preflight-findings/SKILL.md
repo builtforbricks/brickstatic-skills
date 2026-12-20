@@ -161,16 +161,35 @@ the fix names.
   exported page they show an empty or broken state. Fix: Keep them on the cart, checkout and account pages, which the
   export leaves out, or exclude the pages they are on.
 - **`login`** (Login and account forms). Login, registration and account forms cannot work on a static site. Fix:
-  Remove them from exported pages, or exclude those pages.
+  Remove them from exported pages, or exclude those pages. Read from element names only; Bricks' Form with a sign-in or
+  account action has the `form_action_*` rows (1.10.0).
+- **`form_action_login`** (Forms that sign in). Since 1.10.0, a Bricks Form with the Login action. "WordPress signs the
+  visitor in, but a browser keeps no WordPress sign-in for a page on another address, so the visitor stays signed out;
+  the form still shows its success message." Fix: Link to the login page on WordPress instead, or exclude the page.
+- **`form_action_unlock`** (Forms that unlock a protected page). Since 1.10.0, the Unlock password protection action.
+  "The protected content is not in the export, and the browser keeps no WordPress cookie for a page on another address,
+  so nothing unlocks." Fix: Remove the password protection from the content you export, or exclude the page.
+- **`form_action_create_post`** (Forms that create a post, for signed-in visitors). Since 1.10.0, Create post with
+  Bricks' capability check on (the default). "Bricks shows this form only to a signed-in visitor allowed to write posts;
+  the export is made as a visitor, so the static page has no form." Fix: Keep this form on WordPress, or turn off the
+  capability check if anyone may send it.
+- **`form_action_update_post`** (Forms that edit a post, for signed-in visitors). Since 1.10.0, Update post with the
+  capability check on: the static page has no form, as above. Fix: Keep this form on WordPress.
+- **`bricks_events_dates_capped`** (Bricks Events: events with very many dates). Since 1.10.0. "These events have more
+  than 500 dates from the last month on; the later ones get no page, and their links open the event's first date." Fix:
+  Shorten how far ahead the event repeats in Bricks Events.
 - **`popups_ajax_loop`** (AJAX popups inside loops). An AJAX popup opened from inside a loop is inlined once per item,
   which multiplies the page weight. Fix: Set the popup template to render without AJAX, or move the trigger out of the
   loop.
 - **`loops_in_components`** (Paginated loops in components). A loop inside a component or global element is not
   expanded; only the page it sits on is exported, not its pagination pages. Fix: Move the paginated loop into the page
   itself, or give the component a loop without pagination.
-- **`third_party_calls`** (Calls to admin-ajax or the REST API). These elements reference admin-ajax or the REST API;
-  on a static site those calls fail. Fix: Replace the call with a service that works from static pages, or remove the
-  element from exported pages.
+- **`third_party_calls`** (Calls to admin-ajax or the REST API). Since 1.10.0: "These elements reference admin-ajax or
+  the REST API. REST addresses stay on WordPress (<address>), so a public route answers the static site while WordPress
+  is online; a call that needs a nonce or a signed-in visitor fails, and admin-ajax answers the static site only for the
+  forms and features Brickstatic connects." (Before 1.10.0: those calls fail.) Fix: After the export, try each one on
+  the static site. Replace a call that fails with a service that works from static pages, or remove the element from
+  exported pages.
 - **`forms_endpoint_missing`** (Endpoint route without an address). These forms are set to send to another service but
   have no endpoint URL, so on the static site they have nowhere to send. Fix: Open the form in Bricks and paste the
   service's endpoint URL in the Brickstatic group, or set its destination to This WordPress site.
@@ -234,7 +253,43 @@ the fix names.
   pre-renders up to 100 items; past that, a See all link leads to separately exported pages. Fix: Nothing to do,
   unless you prefer plain pagination for a loop this large.
 - **`popups_ajax`** (AJAX popups). AJAX popups are rendered into the page at export time, so they open without a
-  request. Fix: Nothing to do.
+  request. Fix: Nothing to do. Since 1.10.0 it leaves out Bricks Events' event popups (`bricks_events_popup`); on 1.9.2
+  and before it listed them, wrongly: they were neither in the page nor opened.
+- **`form_action_registration`** (Forms that create an account). Since 1.10.0. "The account is created on WordPress
+  while it is online, but the visitor is not signed in afterwards, even with automatic login on." Fix: Say in the
+  success message that the visitor can now log in on WordPress.
+- **`form_action_lost_password`** (Lost password forms). Since 1.10.0. "The email is sent from WordPress while it is
+  online. Its link opens your reset password page on the static site when one is set in Bricks' settings, else
+  WordPress' own reset screen." Fix: Nothing to do.
+- **`form_action_reset_password`** (Reset password forms). Since 1.10.0. "The form reads the reset key from the address
+  of the emailed link and sends it to WordPress, which must be online." (On 1.9.2 and before it said "Invalid password
+  reset key": the export has no key.) Fix: Nothing to do.
+- **`form_action_update_post_open`** (Forms that edit a post). Since 1.10.0, Update post with the capability check off.
+  "The post is updated on WordPress while it is online, but the form's fields show the values of the last export."
+  Fix: Export again after the post changes, or turn on automatic updates.
+- **`bricks_events_calendar`** (Bricks Events calendars). Since 1.10.0. "The calendar shows as exported. Its arrows,
+  views, search, filters, date picker and mini calendar ask WordPress at <address>, so it has to stay online and
+  reachable for them to work on the static site." Fix: After the export, try it on the static site. (On 1.9.2 those
+  calls went to the static host and showed "Events could not be loaded. Try again.")
+- **`bricks_events_near`** (Bricks Events: near me). Since 1.10.0. "Near me sends the visitor's location to WordPress for
+  the events around it, so WordPress has to stay online and reachable." Fix: After the export, try it on the static site.
+- **`bricks_events_map`** (Bricks Events: calendar map). Since 1.10.0. "The map's files are in the export; its map tiles
+  and places come from WordPress, so it has to stay online and reachable." Fix: After the export, try it on the static
+  site.
+- **`bricks_events_feeds`** (Bricks Events: subscribe and add to calendar). Since 1.10.0. "The feed, webcal and .ics
+  links point at WordPress, which writes them when asked, so it has to stay online for them to work. A single date's
+  Google and Outlook links carry the date itself and work without it." Fix: After the export, try it on the static site.
+- **`bricks_events_popup`** (Bricks Events: event popups). Since 1.10.0. "The popup loads the date that was clicked from
+  WordPress, so it has to stay online and reachable; without it, the click opens the date's page." Fix: After the
+  export, try it on the static site.
+- **`bricks_events_register`** (Bricks Events: registration forms). Since 1.10.0. "Registrations go to WordPress, which
+  sends every Bricks Events email. A page shows a date's places as of the last export: a date that fills shows its
+  fully booked message after the next update, which automatic updates make on their own." Fix: Turn on automatic
+  updates under Settings, or export again after a date fills.
+- **`bricks_events_dates`** (Bricks Events: a page for each date). Since 1.10.0. "Each date of a repeating event gets a
+  page of its own under the event's address, so its link, popup and registration form are that date's: <n> dates of
+  <m> events." Fix: Nothing to do. (On 1.9.2 and before every date link showed the first date, and a registration
+  from it booked the first date.)
 - **`loops_in_templates`** (Paginated loops in templates). A paginated loop in a template is exported once per post
   the template applies to, with every one of its pages. Fix: Nothing to do. A larger page size keeps the export
   smaller.

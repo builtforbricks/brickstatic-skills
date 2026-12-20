@@ -98,6 +98,15 @@ the free Fluent Forms 6.2.17: stored in Fluent Forms, its message or its thank-y
 protection must be off (`forms_token`, the form is refused otherwise). When WordPress does not answer the form shows no
 error. Captchas and Pro's uploads and payments are untested.
 
+Bricks' Form actions on This WordPress site, measured on Bricks 2.5 from a static copy (1.9.2 and 1.10.0): Email,
+Redirect, Webhook, the two newsletter actions, Save submission, Custom and Create post with the capability check off work.
+Login and Unlock password protection cannot (a browser keeps no WordPress cookie for a page on another address);
+Create post and Update post with the check on leave no form on the static page; Registration creates the account but
+signs nobody in; Update post with the check off shows the fields as exported. Since 1.10.0: a Redirect path typed as
+`/thanks/` lands on the static site also when it lives in a folder; a Lost password email opens Bricks' custom reset
+password page on the static site (when one is set), whose Reset password form takes the key from the link. The
+preflight names each one (`form_action_*`). Bricks 2.5 has no Unsubscribe action.
+
 To feed a CRM from the static site, use Bricks' Form element with a Webhook action to the CRM's incoming webhook (measured). The fix is to rebuild it with Bricks' Form element or BFB Advanced Forms, or to exclude the page.
 
 ## Check forms
