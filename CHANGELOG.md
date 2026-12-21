@@ -4,7 +4,7 @@ Each release of this pack names the Brickstatic version it was checked against (
 `skills/brst-update/references/index.json`). Skills and plugin are released together; a pack never describes a
 plugin that has not shipped.
 
-## 0.11.0, 2026-12-20
+## 0.11.0, 2026-12-21
 
 Verified up to Brickstatic 1.10.0. It goes out with Brickstatic 1.10.0. `brst-static-export`: a page per Bricks Events
 date, every REST address and the addresses only WordPress answers kept on WordPress, the files a script loads by name,
