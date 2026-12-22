@@ -152,9 +152,21 @@ A page's own **Page settings → Brickstatic** in Bricks: **Leave this page out 
 
 A run is a folder under the uploads folder holding `run.json`, the tree and `site.zip`. History, Exports lists the
 last 20 runs (Started, Pages, Size, Status, Check; the newest five in view, the rest folded); the files of the newest N finished runs are kept (setting
-above), older ones keep only their summary. A run left for more than six hours cannot be resumed. On the screen a run
-in progress is resumed after a reload, or discarded. Delete removes a run with its files; a run in progress cannot be
-deleted, unless it is abandoned (not the current run, or silent for more than six hours): then Delete cancels it first.
+above), older ones keep only their summary and, since 1.10.1, their log. A run left for more than six hours cannot be
+resumed. On the screen a run in progress is resumed after a reload, or discarded. Delete removes a run with its files;
+a run in progress cannot be deleted, unless it is abandoned (not the current run, or silent for more than six hours):
+then Delete cancels it first.
+
+Since 1.10.1, **Log** on a run's row in History opens its log in a row under it: how the run was started (from the
+screen, by an automatic update, from WP-CLI, by an AI agent), where it went and how long it took, every line the run
+saved (up to 200: the steps, the warnings, each finding of the check), and the pages that failed or were skipped with
+the status and the reason (up to 200 of each, with the full count). The line per page that the Export tab shows while a
+run is going is not kept. **Download log** saves the same as a text file with the site's and the static site's
+addresses and the versions of Brickstatic, WordPress, PHP and Bricks: the file to ask the owner for when an export went
+wrong. It holds no token, password or key. The log is a small file beside the run folders
+(`runs/<run id>.log.json`), written when the run ends, kept for all 20 listed runs after retention removed a run's
+files, and deleted with the run. A run that ended before 1.10.1 has a log only while its folder is kept (read from its
+`run.json`). Before 1.10.1 the only way to a past run's log was the `log` list in its `run.json` on the server.
 
 ## What the ZIP holds
 

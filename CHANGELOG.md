@@ -4,6 +4,12 @@ Each release of this pack names the Brickstatic version it was checked against (
 `skills/brst-update/references/index.json`). Skills and plugin are released together; a pack never describes a
 plugin that has not shipped.
 
+## 0.11.1, 2026-12-22
+
+Verified up to Brickstatic 1.10.1. It goes out with Brickstatic 1.10.1. `brst-static-export`, Runs and retention:
+History's **Log** opens a past export's log with **Download log**, and the log is kept for every listed export after
+its files are removed.
+
 ## 0.11.0, 2026-12-21
 
 Verified up to Brickstatic 1.10.0. It goes out with Brickstatic 1.10.0. `brst-static-export`: a page per Bricks Events
